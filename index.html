@@ -3,244 +3,498 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Developmental Pyramid</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developmental Neurobiology Pyramid</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:24px 16px;
- background:#101722;color:#f4f6fa;
- font-family:Arial,sans-serif;
+:root {
+  --bg: #10151d;
+  --panel: #1a222e;
+  --text: #f2f5f9;
+  --muted: #aab5c4;
+  --line: #303c4c;
 }
-.container{max-width:1000px;margin:auto}
-header{text-align:center;margin-bottom:25px}
-h1{font-size:clamp(25px,4vw,35px);margin:0 0 8px}
-.subtitle{color:#aab6c8;font-size:14px;line-height:1.5}
-.layout{
- display:grid;grid-template-columns:1fr 1.1fr;
- gap:25px;align-items:center
+
+* {
+  box-sizing: border-box;
 }
-.pyramid{
- display:flex;flex-direction:column;
- align-items:center;gap:7px;padding:12px 0
+
+body {
+  margin: 0;
+  padding: 28px 18px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
 }
-.level{
- border:2px solid transparent;
- color:#101722;font-weight:bold;
- min-height:76px;cursor:pointer;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- text-align:center;padding:10px;
- transition:.2s;
+
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
 }
-.level:hover{filter:brightness(1.12)}
-.level.active{outline:3px solid white;outline-offset:2px}
-.level small{font-size:12px;font-weight:normal;margin-top:5px}
-.l4{width:43%;background:#68a7ee;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
-.l3{width:62%;background:#55c9a1;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
-.l2{width:81%;background:#e6bd65;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
-.l1{width:100%;background:#e47d7d}
-.base{text-align:center;color:#9eafc2;font-size:11px;letter-spacing:2px;margin-top:10px}
-.panel{
- background:#1b2736;border:1px solid #34445a;
- border-radius:16px;padding:23px
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
 }
-.tag{font-size:11px;letter-spacing:1.4px;color:#9eafc6;font-weight:bold}
-.panel h2{font-size:25px;margin:10px 0}
-.description{font-size:14px;color:#d2dbe7;line-height:1.65}
-.panel h3{font-size:14px;margin:20px 0 10px}
-.functions{
- display:grid;grid-template-columns:1fr 1fr;
- gap:8px
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 700;
 }
-.function{
- background:#26384a;border-radius:8px;
- padding:9px 10px;font-size:13px;
- color:#e4ebf4;line-height:1.4
+
+header p {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0;
 }
-.note{
- background:#26384a;border-left:3px solid #75a9e9;
- border-radius:7px;padding:12px;
- color:#dce7f4;font-size:13px;line-height:1.6;
- margin-top:18px
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(300px, 1fr);
+  gap: 35px;
+  align-items: center;
 }
-.bottom{
- margin-top:22px;text-align:center;
- background:#1b2736;border:1px solid #34445a;
- border-radius:14px;padding:19px
+
+.pyramid-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
 }
-.bottom h3{margin:0 0 9px}
-.bottom p{font-size:14px;color:#c8d3e1;line-height:1.7;margin:0}
-.hint{text-align:center;color:#91a2b8;font-size:12px;margin-top:12px}
-@media(max-width:700px){
- body{padding:18px 13px}
- .layout{grid-template-columns:1fr;gap:12px}
- .level{min-height:65px}
- .panel{padding:19px}
+
+.pyramid {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
 }
-@media(max-width:380px){
- .functions{grid-template-columns:1fr}
+
+.level {
+  border: 2px solid transparent;
+  color: #10151d;
+  cursor: pointer;
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  line-height: 1.25;
+  padding: 12px 22px;
+  transition: filter 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.level:hover {
+  filter: brightness(1.12);
+  transform: scale(1.015);
+}
+
+.level.active {
+  border-color: white;
+  filter: brightness(1.12);
+}
+
+.level span {
+  display: block;
+  width: 100%;
+  overflow-wrap: break-word;
+  white-space: normal;
+  font-size: clamp(13px, 2vw, 17px);
+}
+
+.level-4 {
+  width: 66%;
+  min-height: 92px;
+  background: #76a9ed;
+  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+  padding-left: 35px;
+  padding-right: 35px;
+}
+
+.level-3 {
+  width: 79%;
+  background: #75c5a0;
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+}
+
+.level-2 {
+  width: 91%;
+  background: #e6bd69;
+  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+}
+
+.level-1 {
+  width: 100%;
+  background: #e58c83;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.info-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px;
+  min-height: 440px;
+}
+
+.level-number {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.info-panel h2 {
+  margin: 0 0 15px;
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+.description {
+  color: #c5cfdb;
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 25px;
+}
+
+.info-panel h3 {
+  font-size: 15px;
+  margin: 0 0 14px;
+  color: #ffffff;
+}
+
+.function-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px 18px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.function-list li {
+  position: relative;
+  padding-left: 15px;
+  color: #d7dfe9;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.function-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8da8c8;
+}
+
+.note {
+  margin-top: 24px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.footer {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 22px 14px;
+  }
+
+  .main {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pyramid {
+    max-width: 480px;
+  }
+
+  .level {
+    min-height: 70px;
+  }
+
+  .level-4 {
+    min-height: 82px;
+  }
+
+  .info-panel {
+    min-height: auto;
+    padding: 23px;
+  }
+
+  .info-panel h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 400px) {
+  .level-4 {
+    width: 76%;
+    padding-left: 35px;
+    padding-right: 35px;
+  }
+
+  .level span {
+    font-size: 12px;
+  }
+
+  .function-list {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <div class="container">
 
-<header>
- <h1>The Developmental Pyramid</h1>
- <div class="subtitle">
- Understanding how foundational neurological functions support movement,
- perception, thinking and learning.
- </div>
-</header>
+  <header>
+    <h1>Developmental Neurobiology</h1>
+    <p>Understanding the foundations of your child's development</p>
+  </header>
 
-<div class="layout">
+  <main class="main">
 
- <div>
-  <div class="pyramid">
+    <section class="pyramid-area">
+      <div class="pyramid">
 
-   <button class="level l4" data-level="3">
-    COGNITION & INTELLECT
-    <small>Thinking · Learning · Reasoning</small>
-   </button>
+        <button class="level level-4"
+          data-level="cognition"
+          type="button">
+          <span>COGNITION &amp;<br>INTELLECT</span>
+        </button>
 
-   <button class="level l3" data-level="2">
-    PERCEPTUAL-MOTOR
-    <small>Interpreting · Organising · Coordinating</small>
-   </button>
+        <button class="level level-3"
+          data-level="perceptual"
+          type="button">
+          <span>PERCEPTUAL-MOTOR</span>
+        </button>
 
-   <button class="level l2" data-level="1">
-    SENSORY-MOTOR
-    <small>Posture · Movement · Coordination</small>
-   </button>
+        <button class="level level-2"
+          data-level="motor"
+          type="button">
+          <span>SENSORY-MOTOR</span>
+        </button>
 
-   <button class="level l1 active" data-level="0">
-    SENSORY SYSTEMS
-    <small>Receiving and processing information</small>
-   </button>
+        <button class="level level-1"
+          data-level="sensory"
+          type="button">
+          <span>SENSORY SYSTEMS</span>
+        </button>
 
+      </div>
+    </section>
+
+    <section class="info-panel" aria-live="polite">
+      <div class="level-number" id="levelNumber"></div>
+      <h2 id="levelTitle"></h2>
+      <p class="description" id="description"></p>
+
+      <h3>Important developmental functions</h3>
+      <ul class="function-list" id="functionList"></ul>
+
+      <div class="note" id="note"></div>
+    </section>
+
+  </main>
+
+  <div class="footer">
+    Development is interconnected. Each level builds upon and interacts
+    with the others, supporting a child's ability to move, perceive,
+    think, learn and interact with the world.
   </div>
-  <div class="base">FOUNDATIONAL DEVELOPMENT</div>
-  <div class="hint">Select a level of the pyramid</div>
- </div>
-
- <div class="panel" id="details"></div>
-
-</div>
-
-<div class="bottom">
- <h3>How do the levels work together?</h3>
- <p>
-  The brain receives sensory information, uses it to organise movement,
-  interprets information through perception, and draws on these abilities
-  alongside other brain networks for thinking and learning.
-  <br><br>
-  <strong>All four levels develop together and continuously interact.</strong>
-  This pyramid is a simplified educational model, not a rigid sequence.
- </p>
-</div>
 
 </div>
 
 <script>
-const levels=[
-{
-tag:"LEVEL 1 · FOUNDATIONAL INPUT",
-title:"Sensory Systems",
-description:"The brain first needs to receive and process information from the body and surrounding environment. These sensory systems provide essential information for development.",
-functions:[
-"Tactile – touch and texture",
-"Vestibular – balance and head movement",
-"Proprioceptive – body position and joint awareness",
-"Visual – sight and visual input",
-"Auditory – hearing and sound input",
-"Olfactory – smell",
-"Gustatory – taste",
-"Primitive reflexes",
-"Sensory registration – detecting input",
-"Sensory modulation – filtering and regulating input"
-],
-note:"These systems help a child become aware of their body and environment. Primitive reflexes are early automatic responses that support early development and gradually give way to more mature patterns of movement and control."
-},
-{
-tag:"LEVEL 2 · MOVEMENT AND CONTROL",
-title:"Sensory-Motor",
-description:"The brain combines sensory information with motor responses to control the body, maintain posture and produce coordinated movement.",
-functions:[
-"Muscle tone",
-"Head and neck control",
-"Postural control",
-"Balance and equilibrium",
-"Protective and postural reactions",
-"Bilateral integration – using both sides of the body",
-"Midline crossing",
-"Body coordination",
-"Motor planning – organising movements",
-"Gross and fine motor control"
-],
-note:"Movement gives children opportunities to explore, interact and learn. Posture, balance and coordination provide the foundation for increasingly complex physical activities."
-},
-{
-tag:"LEVEL 3 · PERCEPTION AND INTEGRATION",
-title:"Perceptual-Motor",
-description:"The brain interprets sensory information and uses it to understand the body, space, objects and relationships in the environment.",
-functions:[
-"Body scheme – awareness of body parts",
-"Spatial awareness",
-"Visual-spatial perception",
-"Auditory perception",
-"Visual discrimination",
-"Figure-ground perception",
-"Directionality and laterality",
-"Eye-hand coordination",
-"Oculomotor control – fixation, tracking and saccades",
-"Visual-motor integration"
-],
-note:"These abilities help children understand what they see and hear, judge where things are, coordinate their actions and interact more accurately with their surroundings."
-},
-{
-tag:"LEVEL 4 · HIGHER-ORDER FUNCTIONS",
-title:"Cognition & Intellect",
-description:"Complex brain networks support the ability to understand, remember, communicate, reason, plan and learn.",
-functions:[
-"Attention and concentration",
-"Memory and recall",
-"Language and communication",
-"Sequencing and organisation",
-"Executive functions",
-"Impulse control and inhibition",
-"Planning and problem-solving",
-"Reasoning and abstract thinking",
-"Academic learning",
-"Behavioural and emotional regulation"
-],
-note:"These abilities support everyday independence, social interaction, classroom participation and the development of more complex thinking skills."
+/*
+  Each level has a unique text identifier.
+  The buttons use the same identifiers as this data object.
+  This prevents content from being assigned by the wrong array index.
+*/
+
+const levelData = {
+
+  sensory: {
+    number: "LEVEL 1",
+    title: "Sensory Systems",
+    description:
+      "The foundation of development. The brain receives information from the body and environment through multiple sensory systems. These systems help a child understand and respond to the world.",
+    functions: [
+      "Tactile – touch and texture",
+      "Vestibular – balance and head movement",
+      "Proprioceptive – body position and joint awareness",
+      "Visual – sight and visual input",
+      "Auditory – hearing and sound input",
+      "Olfactory – smell",
+      "Gustatory – taste",
+      "Primitive reflexes",
+      "Sensory registration – detecting input",
+      "Sensory modulation – filtering and regulating input"
+    ],
+    note:
+      "Primitive reflexes are early automatic responses that support initial development. As the nervous system matures, these responses are gradually integrated into more controlled movement patterns."
+  },
+
+  motor: {
+    number: "LEVEL 2",
+    title: "Sensory-Motor",
+    description:
+      "The ability to use sensory information to organise and control movement. This level supports posture, balance, coordination and the development of physical control.",
+    functions: [
+      "Muscle tone",
+      "Head and neck control",
+      "Postural control",
+      "Balance and equilibrium",
+      "Protective and postural reactions",
+      "Bilateral integration – using both sides of the body",
+      "Midline crossing",
+      "Body coordination",
+      "Motor planning – organising movements",
+      "Gross and fine motor control"
+    ],
+    note:
+      "These abilities allow a child to stabilise the body, coordinate movement and interact physically with the environment."
+  },
+
+  perceptual: {
+    number: "LEVEL 3",
+    title: "Perceptual-Motor",
+    description:
+      "The ability to interpret sensory information and use it to guide purposeful movement. It helps a child understand their body, space, direction and the relationship between what they see and what they do.",
+    functions: [
+      "Body scheme – awareness of body parts",
+      "Spatial awareness",
+      "Visual-spatial perception",
+      "Auditory perception",
+      "Visual discrimination",
+      "Figure-ground perception",
+      "Directionality and laterality",
+      "Eye-hand coordination",
+      "Oculomotor control – fixation, tracking and saccades",
+      "Visual-motor integration"
+    ],
+    note:
+      "These skills support activities such as following moving objects, copying shapes, navigating space, catching a ball and coordinating the eyes and hands."
+  },
+
+  cognition: {
+    number: "LEVEL 4",
+    title: "Cognition & Intellect",
+    description:
+      "Higher-level thinking and learning abilities. These functions allow a child to process information, understand relationships, make decisions and apply knowledge to everyday situations.",
+    functions: [
+      "Attention and concentration",
+      "Memory and recall",
+      "Language and communication",
+      "Sequencing and organisation",
+      "Executive functions",
+      "Impulse control and inhibition",
+      "Planning and problem-solving",
+      "Reasoning and abstract thinking",
+      "Academic learning",
+      "Behavioural and emotional regulation"
+    ],
+    note:
+      "Cognitive development relies on the integration of many underlying neurological processes. Difficulties with foundational skills can affect how easily a child learns and applies new information."
+  }
+
+};
+
+
+/* Display the content belonging to the selected level. */
+
+function showLevel(levelId) {
+
+  const selectedLevel = levelData[levelId];
+
+  if (!selectedLevel) {
+    console.error("Unknown pyramid level:", levelId);
+    return;
+  }
+
+  document.getElementById("levelNumber").textContent =
+    selectedLevel.number;
+
+  document.getElementById("levelTitle").textContent =
+    selectedLevel.title;
+
+  document.getElementById("description").textContent =
+    selectedLevel.description;
+
+  document.getElementById("note").textContent =
+    selectedLevel.note;
+
+  const functionList = document.getElementById("functionList");
+
+  functionList.innerHTML = "";
+
+  selectedLevel.functions.forEach(function(item) {
+
+    const listItem = document.createElement("li");
+
+    listItem.textContent = item;
+
+    functionList.appendChild(listItem);
+
+  });
+
+  /* Highlight only the selected pyramid level. */
+
+  document.querySelectorAll(".level").forEach(function(button) {
+
+    button.classList.toggle(
+      "active",
+      button.dataset.level === levelId
+    );
+
+  });
+
 }
-];
 
-const details=document.getElementById("details");
-const buttons=document.querySelectorAll(".level");
 
-function showLevel(i){
- const d=levels[i];
- buttons.forEach((b,n)=>b.classList.toggle("active",n===i));
- details.innerHTML=`
-  <div class="tag">${d.tag}</div>
-  <h2>${d.title}</h2>
-  <p class="description">${d.description}</p>
-  <h3>Key developmental functions</h3>
-  <div class="functions">
-   ${d.functions.map(f=>`<div class="function">${f}</div>`).join("")}
-  </div>
-  <div class="note">${d.note}</div>
- `;
-}
+/* Connect each button directly to its matching data identifier. */
 
-buttons.forEach((b,i)=>{
- b.addEventListener("click",()=>showLevel(i));
+document.querySelectorAll(".level").forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    showLevel(button.dataset.level);
+
+  });
+
 });
 
-showLevel(0);
+
+/* Initial display: Level 1 – Sensory Systems. */
+
+showLevel("sensory");
+
 </script>
+
 </body>
 </html>
